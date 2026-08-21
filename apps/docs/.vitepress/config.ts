@@ -8,6 +8,8 @@ const resolveFromRoot = (path: string) =>
 export default defineConfig({
   title: 'gray-ui',
   description: 'Cross-framework component library',
+  // GitHub Pages serves project sites from the repository-name prefix.
+  base: process.env.GITHUB_ACTIONS === 'true' ? '/gray-ui/' : '/',
   cleanUrls: true,
   themeConfig: {
     nav: [
