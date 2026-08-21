@@ -5,7 +5,7 @@
       v-if="activeExample"
       :key="activeExample.id"
       class="component-iframe-demo__frame"
-      :src="activeExample.src"
+      :src="iframeSrc(activeExample.src)"
       :title="`${label} · ${activeExample.name}`"
     />
   </section>
@@ -13,6 +13,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue';
+import { withBase } from 'vitepress';
 import { selectedFramework } from './framework';
 
 interface DemoExample {
@@ -29,6 +30,9 @@ const props = defineProps<{
 const activeExample = computed(() => {
   return props.examples.find((example) => example.id === selectedFramework.value);
 });
+
+// Adds the GitHub Pages repository prefix while keeping local development at the root path.
+const iframeSrc = (path: string) => withBase(path);
 </script>
 
 <style scoped>
