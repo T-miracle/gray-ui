@@ -1,0 +1,10 @@
+{
+  "name": "@gray-ui/core",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Framework-neutral behavior primitives for gray-ui.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./styles/g-curved-tabs.css": "./src/styles/g-curved-tabs.css"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "GCurvedTabs",
+  "status": "experimental",
+  "supportedFrameworks": ["vue2", "vue3", "react"],
+  "source": "Original implementation adapted from Codex task 01a021db-dd34-7503-a3c0-d8069a13a934",
+  "behavior": "Two tabs transition to a same-colour square bridge with no outer arc, then expand the destination tab and its matching-colour outer arc.",
+  "docs": {
+    "zh-CN": "apps/docs/zh-CN/components/g-curved-tabs.md",
+    "en-US": "apps/docs/en-US/components/g-curved-tabs.md"
+  },
+  "demos": {
+    "vue2": "apps/demos/g-curved-tabs/vue2.html",
+    "vue3": "apps/demos/g-curved-tabs/vue3.html",
+    "react": "apps/demos/g-curved-tabs/react.html"
+  }
+}

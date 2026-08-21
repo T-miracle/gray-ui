@@ -1,0 +1,12 @@
+{
+  "name": "@gray-ui/docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm --filter @gray-ui/demos build && vitepress dev . --port 5174",
+    "build": "pnpm --filter @gray-ui/demos build && vitepress build ."
+  },
+  "devDependencies": {
+    "vitepress": "latest"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "@gray-ui/demos",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev:vue2": "vite --config vite.vue2.config.ts",
+    "dev:vue3": "vite --config vite.vue3.config.ts",
+    "dev:react": "vite --config vite.react.config.ts",
+    "build:vue2": "vite build --config vite.vue2.config.ts",
+    "build:vue3": "vite build --config vite.vue3.config.ts",
+    "build:react": "vite build --config vite.react.config.ts",
+    "build": "pnpm run build:vue2 && pnpm run build:vue3 && pnpm run build:react"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "latest",
+    "@vitejs/plugin-vue": "latest",
+    "@vitejs/plugin-vue2": "latest",
+    "vite": "latest",
+    "vue": "2.7.16",
+    "vue3": "npm:vue@^3.3.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}

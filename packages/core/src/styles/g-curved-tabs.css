@@ -1,0 +1,156 @@
+/* GCurvedTabs uses a two-stage bridge animation: collapse to a rectangle, then expand. */
+.g-curved-tabs {
+  --g-curved-tabs-radius: 24px;
+  --g-curved-tabs-stage-one: 250ms;
+  --g-curved-tabs-stage-two: 250ms;
+  --g-curved-tabs-indicator-duration: 500ms;
+  --g-curved-tabs-stage-one-easing: cubic-bezier(0, 0, 0.2, 1);
+  --g-curved-tabs-stage-two-easing: cubic-bezier(0.4, 0, 1, 1);
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-height: calc(var(--g-curved-tabs-radius) * 2);
+  overflow: hidden;
+  /* The component does not impose a background behind the curved tabs. */
+  background: transparent;
+}
+.g-curved-tabs__tab {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+  min-width: 0;
+  border: 0;
+  color: var(--g-color-text);
+  background: var(--g-color-surface-selected);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    color var(--g-curved-tabs-stage-two) var(--g-curved-tabs-stage-two-easing),
+    background-color var(--g-curved-tabs-stage-two) var(--g-curved-tabs-stage-two-easing),
+    border-radius var(--g-curved-tabs-stage-two) var(--g-curved-tabs-stage-two-easing);
+}
+.g-curved-tabs__tab[data-selected='true'],
+.g-curved-tabs__tab--selected {
+  z-index: 1;
+  background: var(--g-color-surface-selected);
+}
+.g-curved-tabs__tab[data-selected='false'],
+.g-curved-tabs__tab--unselected {
+  z-index: 2;
+  color: var(--g-color-on-action);
+  background: var(--g-color-surface-action);
+}
+.g-curved-tabs__tab:first-child[data-selected='true'],
+.g-curved-tabs__tab:first-child.g-curved-tabs__tab--selected {
+  border-radius: 0 var(--g-curved-tabs-radius) 0 0;
+}
+.g-curved-tabs__tab:last-child[data-selected='true'],
+.g-curved-tabs__tab:last-child.g-curved-tabs__tab--selected {
+  border-radius: var(--g-curved-tabs-radius) 0 0 0;
+}
+.g-curved-tabs__tab:first-child[data-selected='false'],
+.g-curved-tabs__tab:first-child.g-curved-tabs__tab--unselected {
+  border-radius: 0 var(--g-curved-tabs-radius) var(--g-curved-tabs-radius) 0;
+}
+.g-curved-tabs__tab:last-child[data-selected='false'],
+.g-curved-tabs__tab:last-child.g-curved-tabs__tab--unselected {
+  border-radius: var(--g-curved-tabs-radius) 0 0 var(--g-curved-tabs-radius);
+}
+
+/* The pseudo-element is permanent, avoiding a second-phase layer creation jank. */
+.g-curved-tabs__tab::before {
+  position: absolute;
+  bottom: 0;
+  /* Keep the arc above the transparent container while retaining the tab's stack. */
+  z-index: 0;
+  width: var(--g-curved-tabs-radius);
+  height: var(--g-curved-tabs-radius);
+  background: inherit;
+  content: '';
+  pointer-events: none;
+  transform: scaleX(0);
+  transition: transform var(--g-curved-tabs-stage-two) var(--g-curved-tabs-stage-two-easing);
+}
+.g-curved-tabs__tab[data-selected='true']::before,
+.g-curved-tabs__tab--selected::before {
+  transform: scaleX(1);
+}
+.g-curved-tabs__tab:first-child::before {
+  right: calc(-1 * var(--g-curved-tabs-radius));
+  transform-origin: left center;
+  -webkit-mask: radial-gradient(
+    circle var(--g-curved-tabs-radius) at 100% 0,
+    transparent 98%,
+    #000 101%
+  );
+  mask: radial-gradient(circle var(--g-curved-tabs-radius) at 100% 0, transparent 98%, #000 101%);
+}
+.g-curved-tabs__tab:last-child::before {
+  left: calc(-1 * var(--g-curved-tabs-radius));
+  transform-origin: right center;
+  -webkit-mask: radial-gradient(
+    circle var(--g-curved-tabs-radius) at 0 0,
+    transparent 98%,
+    #000 101%
+  );
+  mask: radial-gradient(circle var(--g-curved-tabs-radius) at 0 0, transparent 98%, #000 101%);
+}
+
+.g-curved-tabs::after {
+  position: absolute;
+  bottom: 5px;
+  left: 25%;
+  z-index: 4;
+  width: 76px;
+  max-width: 36%;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--g-color-accent);
+  content: '';
+  pointer-events: none;
+  transform: translateX(-50%);
+  transition: left var(--g-curved-tabs-indicator-duration) cubic-bezier(0.22, 1, 0.36, 1);
+}
+.g-curved-tabs[data-selected-index='1']::after {
+  left: 75%;
+}
+/* Phase one reaches one bridge frame while the two top inner corners stay fixed. */
+.g-curved-tabs--neutralizing .g-curved-tabs__tab {
+  z-index: 3;
+  color: var(--g-color-on-action);
+  background: var(--g-color-surface-transition);
+  border-radius: 0;
+  transition:
+    color var(--g-curved-tabs-stage-one) var(--g-curved-tabs-stage-one-easing),
+    background-color var(--g-curved-tabs-stage-one) var(--g-curved-tabs-stage-one-easing),
+    border-radius var(--g-curved-tabs-stage-one) var(--g-curved-tabs-stage-one-easing);
+}
+/* The outer arc stays opaque and only contracts, preventing a separate opacity timeline. */
+.g-curved-tabs--neutralizing .g-curved-tabs__tab::before {
+  transform: scaleX(0);
+  transition: transform var(--g-curved-tabs-stage-one) var(--g-curved-tabs-stage-one-easing);
+}
+/* The upper join outline is invariant throughout both animation phases. */
+.g-curved-tabs--neutralizing .g-curved-tabs__tab:first-child {
+  border-radius: 0 var(--g-curved-tabs-radius) 0 0;
+}
+.g-curved-tabs--neutralizing .g-curved-tabs__tab:last-child {
+  border-radius: var(--g-curved-tabs-radius) 0 0 0;
+}
+.g-curved-tabs__tab:focus-visible {
+  z-index: 5;
+  outline: 3px solid var(--g-color-focus-ring);
+  outline-offset: -3px;
+}
+.g-curved-tabs__tab:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+@media (prefers-reduced-motion: reduce) {
+  .g-curved-tabs,
+  .g-curved-tabs *,
+  .g-curved-tabs::after {
+    transition: none !important;
+  }
+}

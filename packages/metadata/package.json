@@ -1,0 +1,6 @@
+{
+  "name": "@gray-ui/metadata",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Framework-neutral component metadata for gray-ui."
+}

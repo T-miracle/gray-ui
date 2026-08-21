@@ -1,0 +1,38 @@
+{
+  "name": "gray-ui",
+  "version": "0.0.0",
+  "private": true,
+  "description": "A cross-framework component library for Vue 2, Vue 3, and React.",
+  "packageManager": "pnpm@10.0.0",
+  "engines": {
+    "node": ">=24 <25",
+    "pnpm": ">=10"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @gray-ui/demos dev:vue3",
+    "dev:vue2": "pnpm --filter @gray-ui/demos dev:vue2",
+    "dev:vue3": "pnpm --filter @gray-ui/demos dev:vue3",
+    "dev:react": "pnpm --filter @gray-ui/demos dev:react",
+    "docs:dev": "pnpm --filter @gray-ui/docs dev",
+    "build": "pnpm -r --if-present run build",
+    "lint": "eslint . --max-warnings 0",
+    "lint:fix": "eslint . --fix --max-warnings 0",
+    "format": "prettier . --write",
+    "format:check": "prettier . --check",
+    "test": "pnpm -r --if-present run test",
+    "typecheck": "pnpm -r --if-present run typecheck"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-vue": "^10.10.0",
+    "globals": "^17.11.0",
+    "prettier": "^3.9.6",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.67.0",
+    "vue-eslint-parser": "^10.4.1"
+  }
+}

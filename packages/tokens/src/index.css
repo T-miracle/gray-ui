@@ -1,0 +1,10 @@
+:root {
+  /* Tabs 使用语义 token，应用可在自己的主题中覆盖这些值。 */
+  --g-color-surface-selected: #e5f1fc;
+  --g-color-surface-action: #3e82ce;
+  --g-color-surface-transition: #8eb8df;
+  --g-color-accent: #4097ef;
+  --g-color-text: #173b61;
+  --g-color-on-action: #ffffff;
+  --g-color-focus-ring: rgba(64, 151, 239, 0.4);
+}

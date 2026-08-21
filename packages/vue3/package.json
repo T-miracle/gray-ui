@@ -1,0 +1,12 @@
+{
+  "name": "@gray-ui/vue3",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Vue 3 components for gray-ui.",
+  "peerDependencies": {
+    "vue": "^3.3.0"
+  },
+  "dependencies": {
+    "@gray-ui/core": "workspace:*"
+  }
+}

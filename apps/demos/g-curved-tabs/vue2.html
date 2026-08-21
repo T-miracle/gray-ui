@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GCurvedTabs · Vue 2</title>
+  </head>
+  <body>
+    <main id="app"></main>
+    <script type="module">
+      // This demo imports the component package, never a copied implementation.
+      import Vue from 'vue';
+      import { GCurvedTabs } from '@gray-ui/vue2';
+      import '@gray-ui/tokens/index.css';
+
+      new Vue({
+        components: { GCurvedTabs },
+        data: () => ({
+          current: 'overview',
+          tabs: [
+            { value: 'overview', label: '概览' },
+            { value: 'tasks', label: '待办' },
+          ],
+        }),
+        template: '<g-curved-tabs v-model="current" :tabs="tabs" aria-label="任务视图" />',
+      }).$mount('#app');
+    </script>
+  </body>
+</html>

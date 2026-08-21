@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GCurvedTabs · React</title>
+  </head>
+  <body>
+    <main id="app"></main>
+    <script type="module">
+      // This demo imports the component package, never a copied implementation.
+      import React, { useState } from 'react';
+      import { createRoot } from 'react-dom/client';
+      import { GCurvedTabs } from '@gray-ui/react';
+      import '@gray-ui/tokens/index.css';
+
+      const tabs = [
+        { value: 'overview', label: '概览' },
+        { value: 'tasks', label: '待办' },
+      ];
+      function Demo() {
+        const [current, setCurrent] = useState('overview');
+        return React.createElement(GCurvedTabs, {
+          value: current,
+          tabs,
+          onChange: setCurrent,
+          'aria-label': '任务视图',
+        });
+      }
+      createRoot(document.querySelector('#app')).render(React.createElement(Demo));
+    </script>
+  </body>
+</html>
